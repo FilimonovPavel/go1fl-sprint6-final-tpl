@@ -12,17 +12,9 @@ var ErrEmptyInput = errors.New("empty input string")
 
 // Эта функция написана ИИ для проверки соответствия строки формату Морзе
 func isMorse(s string) bool {
-	for _, r := range s {
-		switch {
-		case r == '.' || r == '-' || r == '/' || unicode.IsSpace(r):
-			continue
-		default:
-			// Найдена буква, цифра или другой символ — это обычный текст
-			return false
-		}
-	}
-
-	return true
+	return !strings.ContainsFunc(s, func(r rune) bool {
+		return r != '.' && r != '-' && r != '/' && !unicode.IsSpace(r)
+	})
 }
 
 func AutoConvert(s string) (string, error) {
